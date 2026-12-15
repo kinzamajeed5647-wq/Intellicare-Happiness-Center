@@ -1,0 +1,240 @@
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #f4f7fc;
+  color: #193b60;
+  font-family: Inter, sans-serif;
+}
+
+.sidebar {
+  width: 255px;
+  background: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e8edf5;
+}
+
+.dash-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.logo-icon {
+  background: #20558b;
+  color: white;
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+}
+
+.dash-logo h2 { margin: 0; font-size: 20px; }
+.dash-logo span { font-size: 9px; letter-spacing: 2px; color: #8292a6; }
+
+.menu-label {
+  color: #9aa8b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 10px;
+  color: #718198;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #eaf3ff;
+  color: #205c99;
+}
+
+.logout {
+  margin-top: auto;
+  border: 0;
+  background: #fff1f1;
+  color: #c45d66;
+  padding: 14px;
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 35px 5%;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.welcome-small {
+  color: #7791ad;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dash-header h1 {
+  margin: 8px 0;
+  font-size: 29px;
+}
+
+.student-avatar {
+  background: #dcecff;
+  color: #20558b;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.welcome-card {
+  background: linear-gradient(120deg, #174777, #398ac5);
+  color: white;
+  padding: 40px;
+  border-radius: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #20558b20;
+}
+
+.welcome-tag {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.welcome-card h2 { font-size: 30px; margin: 20px 0 10px; }
+.welcome-card p { color: #e0efff; line-height: 1.7; }
+
+.welcome-card button,
+.service-card button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  background: white;
+  color: #20558b;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.welcome-art {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #ffffff20;
+  display: grid;
+  place-items: center;
+  margin-right: 30px;
+}
+
+.section-heading { margin: 38px 0 20px; font-size: 21px; }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e9eef5;
+  border-radius: 17px;
+  transition: .2s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #193b6012;
+}
+
+.service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.purple { background: #f0eaff; color: #8161c5; }
+.blue { background: #e8f2ff; color: #397bb8; }
+.green { background: #e5f7ef; color: #3a9a76; }
+
+.service-card h3 { margin-bottom: 9px; }
+.service-card p { color: #8795a7; font-size: 13px; line-height: 1.7; }
+
+.service-card button {
+  background: #edf5ff;
+  margin-top: 20px;
+}
+
+.reminder-card {
+  margin-top: 25px;
+  background: #eaf3ff;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.reminder-icon {
+  background: white;
+  padding: 13px;
+  border-radius: 12px;
+  color: #3679b4;
+}
+
+.reminder-card h3 { margin: 0 0 6px; }
+.reminder-card p { margin: 0; color: #71849b; font-size: 13px; }
+
+@media (max-width: 800px) {
+  .sidebar { width: 75px; padding: 20px 10px; }
+  .dash-logo h2, .dash-logo span, .menu-label,
+  .sidebar nav a:not(.active) { display: none; }
+  .sidebar nav a { justify-content: center; font-size: 0; }
+  .logout { font-size: 0; justify-content: center; }
+  .service-grid { grid-template-columns: 1fr; }
+  .welcome-art { display: none; }
+  .dashboard-main { padding: 22px 16px; }
+  .welcome-card { padding: 25px; }
+}
+
+@media (max-width: 480px) {
+  .sidebar { display: none; }
+  .dash-header h1 { font-size: 24px; }
+}
