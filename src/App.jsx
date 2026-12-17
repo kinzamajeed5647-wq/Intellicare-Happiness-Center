@@ -34,6 +34,7 @@ import {
 import Dashboard from "./pages/Dashboard";
 import Chatbot from "./pages/Chatbot";
 import Professionals from "./pages/Professionals";
+import ProfessionalLogin from "./components/ProfessionalLogin";
 import "./App.css";
 
 const accountTypes = [
@@ -48,12 +49,6 @@ const roleDetails = {
     description: "Sign in to access your personal well-being space.",
     emailPlaceholder: "student@umt.edu.pk",
     destination: "/student-dashboard",
-  },
-  Professional: {
-    heading: "Welcome, Professional.",
-    description: "Sign in to access your professional support portal.",
-    emailPlaceholder: "professional@example.com",
-    destination: "/professional-dashboard",
   },
   Admin: {
     heading: "Welcome, Administrator.",
@@ -92,6 +87,11 @@ function LoginPage() {
   }
 
   function changeRole(newRole) {
+    if (newRole === "Professional") {
+      navigate("/professional-login");
+      return;
+    }
+
     setRole(newRole);
     setEmail("");
     setPassword("");
@@ -188,9 +188,11 @@ function LoginPage() {
         <div className="form-panel">
           <div className="form-heading">
             <div className="form-symbol">
-              {role === "Student" && <GraduationCap size={22} />}
-              {role === "Professional" && <BriefcaseBusiness size={22} />}
-              {role === "Admin" && <ShieldCheck size={22} />}
+              {role === "Student" ? (
+                <GraduationCap size={22} />
+              ) : (
+                <ShieldCheck size={22} />
+              )}
             </div>
 
             <span className="eyebrow">WELCOME TO INTELLICARE</span>
@@ -235,7 +237,6 @@ function LoginPage() {
               <label htmlFor="email">Email address</label>
               <div className="input-wrap">
                 <Mail size={18} />
-
                 <input
                   id="email"
                   type="email"
@@ -268,7 +269,6 @@ function LoginPage() {
 
               <div className="input-wrap">
                 <LockKeyhole size={18} />
-
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -603,6 +603,11 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginPage />} />
+
+        <Route
+          path="/professional-login"
+          element={<ProfessionalLogin />}
+        />
 
         <Route
           path="/student-dashboard"
