@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   BrowserRouter,
@@ -22,7 +21,6 @@ import {
   Leaf,
   Shield,
   LogOut,
-  LayoutDashboard,
   Users,
   CalendarDays,
   Settings,
@@ -34,6 +32,9 @@ import {
 import Dashboard from "./pages/Dashboard";
 import Chatbot from "./pages/Chatbot";
 import Professionals from "./pages/Professionals";
+import ProfessionalLogin from "./components/ProfessionalLogin";
+import ProfessionalProfile from "./components/ProfessionalProfile";
+
 import "./App.css";
 
 const accountTypes = [
@@ -48,12 +49,6 @@ const roleDetails = {
     description: "Sign in to access your personal well-being space.",
     emailPlaceholder: "student@umt.edu.pk",
     destination: "/student-dashboard",
-  },
-  Professional: {
-    heading: "Welcome, Professional.",
-    description: "Sign in to access your professional support portal.",
-    emailPlaceholder: "professional@example.com",
-    destination: "/professional-dashboard",
   },
   Admin: {
     heading: "Welcome, Administrator.",
@@ -92,6 +87,11 @@ function LoginPage() {
   }
 
   function changeRole(newRole) {
+    if (newRole === "Professional") {
+      navigate("/professional-login");
+      return;
+    }
+
     setRole(newRole);
     setEmail("");
     setPassword("");
@@ -111,6 +111,7 @@ function LoginPage() {
           <span className="brand-icon">
             <Heart size={23} />
           </span>
+
           <span className="brand-copy">
             <strong>IntelliCare</strong>
             <small>HAPPINESS CENTER</small>
@@ -144,21 +145,27 @@ function LoginPage() {
           <div className="wellness-art" aria-hidden="true">
             <div className="art-circle circle-back" />
             <div className="art-circle circle-front" />
+
             <div className="art-leaf leaf-one">
               <Leaf size={43} />
             </div>
+
             <div className="art-leaf leaf-two">
               <Leaf size={31} />
             </div>
+
             <div className="art-heart">
               <Heart size={45} />
             </div>
+
             <div className="art-spark spark-one">
               <Sparkles size={20} />
             </div>
+
             <div className="art-spark spark-two">
               <Sparkles size={14} />
             </div>
+
             <div className="art-orbit" />
           </div>
 
@@ -167,6 +174,7 @@ function LoginPage() {
               <span className="point-icon">
                 <Brain size={17} />
               </span>
+
               <span>
                 <strong>Understand your feelings</strong>
                 <small>Start with a supportive conversation</small>
@@ -177,6 +185,7 @@ function LoginPage() {
               <span className="point-icon">
                 <Heart size={17} />
               </span>
+
               <span>
                 <strong>Find the right support</strong>
                 <small>Connect with suitable guidance</small>
@@ -188,12 +197,15 @@ function LoginPage() {
         <div className="form-panel">
           <div className="form-heading">
             <div className="form-symbol">
-              {role === "Student" && <GraduationCap size={22} />}
-              {role === "Professional" && <BriefcaseBusiness size={22} />}
-              {role === "Admin" && <ShieldCheck size={22} />}
+              {role === "Student" ? (
+                <GraduationCap size={22} />
+              ) : (
+                <ShieldCheck size={22} />
+              )}
             </div>
 
             <span className="eyebrow">WELCOME TO INTELLICARE</span>
+
             <h2>{selectedRole.heading}</h2>
             <p>{selectedRole.description}</p>
           </div>
@@ -233,6 +245,7 @@ function LoginPage() {
 
             <div className="input-group">
               <label htmlFor="email">Email address</label>
+
               <div className="input-wrap">
                 <Mail size={18} />
 
@@ -320,6 +333,7 @@ function LoginPage() {
         <span>
           © 2026 IntelliCare Happiness Center · UMT Lahore
         </span>
+
         <span>Care begins with a conversation.</span>
       </footer>
     </main>
@@ -419,6 +433,7 @@ function PortalPage({ role }) {
 
           <div>
             <strong style={{ fontSize: 20 }}>IntelliCare</strong>
+
             <div
               style={{
                 fontSize: 10,
@@ -481,7 +496,10 @@ function PortalPage({ role }) {
             ) : (
               <ShieldCheck size={18} />
             )}
-            {isProfessional ? "PROFESSIONAL WORKSPACE" : "ADMINISTRATION"}
+
+            {isProfessional
+              ? "PROFESSIONAL WORKSPACE"
+              : "ADMINISTRATION"}
           </div>
 
           <h1 style={{ fontSize: 32, margin: "0 0 12px" }}>
@@ -504,6 +522,7 @@ function PortalPage({ role }) {
           <h2 style={{ fontSize: 23, marginBottom: 7 }}>
             Workspace Overview
           </h2>
+
           <p style={{ color: "#71819a", margin: 0 }}>
             Select a section to explore your workspace.
           </p>
@@ -522,7 +541,16 @@ function PortalPage({ role }) {
             return (
               <article
                 key={item.title}
+                onClick={
+                  isProfessional && item.title === "My Profile"
+                    ? () => navigate("/professional-profile")
+                    : undefined
+                }
                 style={{
+                  cursor:
+                    isProfessional && item.title === "My Profile"
+                      ? "pointer"
+                      : "default",
                   background: "#ffffff",
                   padding: 25,
                   borderRadius: 16,
@@ -590,6 +618,7 @@ function PortalPage({ role }) {
             size={17}
             style={{ verticalAlign: "middle", marginRight: 8 }}
           />
+
           Frontend demonstration: account authentication and portal data
           will be connected to the backend in a later development phase.
         </div>
@@ -603,6 +632,11 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginPage />} />
+
+        <Route
+          path="/professional-login"
+          element={<ProfessionalLogin />}
+        />
 
         <Route
           path="/student-dashboard"
@@ -622,6 +656,11 @@ function App() {
         <Route
           path="/professional-dashboard"
           element={<PortalPage role="Professional" />}
+        />
+
+        <Route
+          path="/professional-profile"
+          element={<ProfessionalProfile />}
         />
 
         <Route
